@@ -92,6 +92,7 @@ const SigninScreen = () => {
       onSubmit={values => {
         console.log('Login Submit →', values);
         // API call here
+        navigation.navigate('Home');
       }}
       onValuesChange={values => {
         console.log('Live Values →', values);

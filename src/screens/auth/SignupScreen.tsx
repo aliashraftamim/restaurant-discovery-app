@@ -33,7 +33,7 @@ const SignupScreen = () => {
       ]}
       submitLabel="Sign Up"
       onSubmit={values => {
-        // password match check
+        navigation.navigate('Home');
         if (values.password !== values.confirmPassword) {
           console.log('Passwords do not match!');
           return;
@@ -45,8 +45,8 @@ const SignupScreen = () => {
         console.log('Live Values →', values);
       }}
       footerText="Already have an account?"
-      footerActionLabel="Login"
-      onFooterAction={() => navigation.navigate('Home')}
+      footerActionLabel="SignIn"
+      onFooterAction={() => navigation.navigate('SignIn')}
     />
   );
 };

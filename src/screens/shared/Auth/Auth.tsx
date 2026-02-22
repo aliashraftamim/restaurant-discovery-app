@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 import React, { useEffect, useState } from 'react';
 import {
   Image,
@@ -48,7 +49,7 @@ const Auth = ({
     acc[field.name] = '';
     return acc;
   }, {} as Record<string, string>);
-
+  const [focused, setFocused] = useState<string | null>(null);
   const [values, setValues] = useState<Record<string, string>>(initialValues);
 
   useEffect(() => {
@@ -76,16 +77,20 @@ const Auth = ({
       {fields.map(field => (
         <TextInput
           key={field.name}
-          style={authStyles.input}
+          style={[
+            authStyles.input,
+            focused === field.name && authStyles.inputActive,
+          ]}
           placeholder={field.placeholder}
           placeholderTextColor="#999"
           secureTextEntry={field.secureTextEntry ?? false}
           keyboardType={field.keyboardType ?? 'default'}
           value={values[field.name]}
           onChangeText={text => handleChange(field.name, text)}
+          onFocus={() => setFocused(field.name)}
+          onBlur={() => setFocused(null)}
         />
       ))}
-
       {middleContent && <View>{middleContent}</View>}
 
       <TouchableOpacity

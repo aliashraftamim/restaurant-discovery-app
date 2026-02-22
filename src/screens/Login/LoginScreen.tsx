@@ -2,7 +2,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { RootStackParamList } from '../../../App';
+import { RootStackParamList } from '../../navigation/types';
 import { formStyles } from '../../styles/FormStyles';
 import Auth from '../shared/Auth/Auth';
 
