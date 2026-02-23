@@ -1,16 +1,42 @@
-/* eslint-disable react-native/no-inline-styles */
 import { useNavigation } from '@react-navigation/native';
 import React from 'react';
 import {
   Image,
   StyleSheet,
+  Text,
   TextInput,
   TouchableOpacity,
-  View
+  View,
 } from 'react-native';
+import InstaStory from 'react-native-insta-story';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { NavigationProp } from '../../navigation/AppNavigator';
 import { globalStyles } from '../../styles/Global';
+import { storyData } from './helper.home';
+
+// ✅ Custom Close Button
+const CustomCloseButton = ({ onPress }: { onPress: () => void }) => (
+  <TouchableOpacity onPress={onPress} style={closeStyles.button}>
+    <Text style={closeStyles.text}>✕</Text>
+  </TouchableOpacity>
+);
+
+const closeStyles = StyleSheet.create({
+  button: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    margin: 0,
+  },
+  text: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+});
 
 const HomeTop = ({
   setSearchQuery,
@@ -21,7 +47,6 @@ const HomeTop = ({
 
   return (
     <View>
-      {/* Top Bar */}
       <View style={styles.topBar}>
         <View style={globalStyles.iconButton}>
           <Image
@@ -29,8 +54,6 @@ const HomeTop = ({
             style={globalStyles.logo}
           />
         </View>
-
-        {/* Profile Image */}
         <TouchableOpacity
           style={styles.profileImage}
           onPress={() => navigator.navigate('Profile')}
@@ -42,7 +65,6 @@ const HomeTop = ({
         </TouchableOpacity>
       </View>
 
-      {/* Search Bar */}
       <View style={styles.searchContainer}>
         <MaterialIcons
           name="search"
@@ -57,10 +79,23 @@ const HomeTop = ({
           onChangeText={text => setSearchQuery(text)}
         />
       </View>
+
+      <View>
+        <InstaStory
+          data={storyData}
+          duration={10}
+          pressedBorderColor="#000"
+          // ✅ Custom close button
+          renderCloseComponent={({ onPress }) => (
+            <CustomCloseButton onPress={onPress} />
+          )}
+        />
+      </View>
     </View>
   );
 };
 
+// styles একই থাকবে...
 const styles = StyleSheet.create({
   topBar: {
     flexDirection: 'row',

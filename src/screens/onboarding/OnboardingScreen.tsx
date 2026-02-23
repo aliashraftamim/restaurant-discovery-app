@@ -1,8 +1,8 @@
+import OnboardingCarousel from '@/components/carousel/OnboardingCarousel';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useRef, useState } from 'react';
 import {
-  Animated,
   Dimensions,
   FlatList,
   StyleSheet,
@@ -60,63 +60,10 @@ const slides = [
   },
 ];
 
-const ThreeImageCard = ({
-  images,
-  scrollX,
-  slideIndex,
-}: {
-  images: string[];
-  scrollX: Animated.Value;
-  slideIndex: number;
-}) => {
-  const inputRange = [
-    (slideIndex - 1) * width,
-    slideIndex * width,
-    (slideIndex + 1) * width,
-  ];
-
-  const scale = scrollX.interpolate({
-    inputRange,
-    outputRange: [0.9, 1, 0.9],
-    extrapolate: 'clamp',
-  });
-
-  const opacity = scrollX.interpolate({
-    inputRange,
-    outputRange: [0.5, 1, 0.5],
-    extrapolate: 'clamp',
-  });
-
-  return (
-    <Animated.View
-      style={[styles.imageRow, { transform: [{ scale }], opacity }]}
-    >
-      {/* Left */}
-      <Animated.Image
-        source={{ uri: images[0] }}
-        style={styles.imageSide}
-        resizeMode="cover"
-      />
-      {/* Center */}
-      <Animated.Image
-        source={{ uri: images[1] }}
-        style={styles.imageCenter}
-        resizeMode="cover"
-      />
-      {/* Right */}
-      <Animated.Image
-        source={{ uri: images[2] }}
-        style={styles.imageSide}
-        resizeMode="cover"
-      />
-    </Animated.View>
-  );
-};
-
 const OnboardingScreen = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const flatListRef = useRef<FlatList>(null);
-  const scrollX = useRef(new Animated.Value(0)).current;
+  // const scrollX = useRef(new Animated.Value(0)).current;
   const navigation = useNavigation<NavigationProp>();
 
   const isLast = currentIndex === slides.length - 1;
@@ -149,32 +96,10 @@ const OnboardingScreen = () => {
       </View>
 
       {/* Slide FlatList */}
-      <Animated.FlatList
-        ref={flatListRef}
-        data={slides}
-        keyExtractor={item => item.id}
-        horizontal
-        pagingEnabled
-        scrollEnabled
-        showsHorizontalScrollIndicator={false}
-        bounces={false}
-        onScroll={Animated.event(
-          [{ nativeEvent: { contentOffset: { x: scrollX } } }],
-          { useNativeDriver: true },
-        )}
-        onMomentumScrollEnd={e => {
-          const index = Math.round(e.nativeEvent.contentOffset.x / width);
-          setCurrentIndex(index);
-        }}
-        renderItem={({ item, index }) => (
-          <View style={styles.slide}>
-            <ThreeImageCard
-              images={item.images}
-              scrollX={scrollX}
-              slideIndex={index}
-            />
-          </View>
-        )}
+
+      <OnboardingCarousel
+        images={current.images}
+        onPageChange={index => setCurrentIndex(index)} // ✅ যোগ করো
       />
 
       {/* Bottom Text */}
@@ -218,8 +143,11 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   titleContainer: {
+    marginTop: 24,
     paddingHorizontal: 24,
     marginBottom: 24,
+    minHeight: 150,
+    justifyContent: 'center',
   },
   title: {
     fontSize: 24,
@@ -227,6 +155,7 @@ const styles = StyleSheet.create({
     color: '#111',
     marginBottom: 12,
     lineHeight: 32,
+    textAlign: 'center',
   },
   subtitle: {
     fontSize: 14,

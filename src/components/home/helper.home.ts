@@ -167,7 +167,6 @@ export const restaurants = [
       { name: 'Bagel', price: 100, emoji: '🥯' },
     ],
   },
-  // ✅ নতুন ৭টা
   {
     id: '8',
     name: 'Chillox',
@@ -339,3 +338,314 @@ export const restaurants = [
 ];
 
 export type Restaurant = (typeof restaurants)[0];
+
+export const storyData = [
+  {
+    user_id: 1,
+    user_image:
+      'https://images.unsplash.com/photo-1514190051997-0f6f39ca5cde?w=100',
+    user_name: 'Sultan Dine',
+    stories: [
+      {
+        story_id: 1,
+        story_image:
+          'https://images.unsplash.com/photo-1514190051997-0f6f39ca5cde?w=800',
+        swipeText: 'Mutton Biriyani - ৳320',
+        onPress: () => console.log('Sultan Dine story 1'),
+      },
+      {
+        story_id: 2,
+        story_image:
+          'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800',
+        swipeText: 'Beef Kala Bhuna - ৳280',
+        onPress: () => console.log('Sultan Dine story 2'),
+      },
+    ],
+  },
+  {
+    user_id: 2,
+    user_image:
+      'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=100',
+    user_name: 'Pizza Burg',
+    stories: [
+      {
+        story_id: 1,
+        story_image:
+          'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800',
+        swipeText: 'Pepperoni Pizza - ৳450',
+        onPress: () => console.log('Pizza Burg story 1'),
+      },
+      {
+        story_id: 2,
+        story_image:
+          'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800',
+        swipeText: 'BBQ Burger - ৳280',
+        onPress: () => console.log('Pizza Burg story 2'),
+      },
+    ],
+  },
+  {
+    user_id: 3,
+    user_image:
+      'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=100',
+    user_name: 'Kacchi Bhai',
+    stories: [
+      {
+        story_id: 1,
+        story_image:
+          'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800',
+        swipeText: 'Kacchi Biriyani - ৳350',
+        onPress: () => console.log('Kacchi Bhai story 1'),
+      },
+      {
+        story_id: 2,
+        story_image:
+          'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800',
+        swipeText: 'Tehari - ৳200',
+        onPress: () => console.log('Kacchi Bhai story 2'),
+      },
+    ],
+  },
+  {
+    user_id: 4,
+    user_image:
+      'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=100',
+    user_name: 'Pizza Hut',
+    stories: [
+      {
+        story_id: 1,
+        story_image:
+          'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800',
+        swipeText: 'Pan Pizza - ৳520',
+        onPress: () => console.log('Pizza Hut story 1'),
+      },
+      {
+        story_id: 2,
+        story_image:
+          'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=800',
+        swipeText: 'Pasta Alfredo - ৳320',
+        onPress: () => console.log('Pizza Hut story 2'),
+      },
+    ],
+  },
+  {
+    user_id: 5,
+    user_image:
+      'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=100',
+    user_name: "Wendy's",
+    stories: [
+      {
+        story_id: 1,
+        story_image:
+          'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800',
+        swipeText: "Dave's Single - ৳350",
+        onPress: () => console.log("Wendy's story 1"),
+      },
+      {
+        story_id: 2,
+        story_image:
+          'https://images.unsplash.com/photo-1556040220-4096d522378d?w=800',
+        swipeText: 'Baconator - ৳420',
+        onPress: () => console.log("Wendy's story 2"),
+      },
+    ],
+  },
+  {
+    user_id: 6,
+    user_image:
+      'https://images.unsplash.com/photo-1509722747041-616f39b57569?w=100',
+    user_name: 'Subway',
+    stories: [
+      {
+        story_id: 1,
+        story_image:
+          'https://images.unsplash.com/photo-1509722747041-616f39b57569?w=800',
+        swipeText: 'Italian BMT - ৳280',
+        onPress: () => console.log('Subway story 1'),
+      },
+      {
+        story_id: 2,
+        story_image:
+          'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=800',
+        swipeText: 'Chicken Teriyaki - ৳300',
+        onPress: () => console.log('Subway story 2'),
+      },
+    ],
+  },
+  {
+    user_id: 7,
+    user_image:
+      'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=100',
+    user_name: 'Dunkin',
+    stories: [
+      {
+        story_id: 1,
+        story_image:
+          'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800',
+        swipeText: 'Classic Donut - ৳80',
+        onPress: () => console.log('Dunkin story 1'),
+      },
+      {
+        story_id: 2,
+        story_image:
+          'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800',
+        swipeText: 'Iced Coffee - ৳150',
+        onPress: () => console.log('Dunkin story 2'),
+      },
+    ],
+  },
+  {
+    user_id: 8,
+    user_image:
+      'https://images.unsplash.com/photo-1550547660-d9450f859349?w=100',
+    user_name: 'Chillox',
+    stories: [
+      {
+        story_id: 1,
+        story_image:
+          'https://images.unsplash.com/photo-1550547660-d9450f859349?w=800',
+        swipeText: 'Smash Burger - ৳380',
+        onPress: () => console.log('Chillox story 1'),
+      },
+      {
+        story_id: 2,
+        story_image:
+          'https://images.unsplash.com/photo-1576107232684-1279f390859f?w=800',
+        swipeText: 'Chocolate Shake - ৳200',
+        onPress: () => console.log('Chillox story 2'),
+      },
+    ],
+  },
+  {
+    user_id: 9,
+    user_image:
+      'https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=100',
+    user_name: 'Thai Garden',
+    stories: [
+      {
+        story_id: 1,
+        story_image:
+          'https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=800',
+        swipeText: 'Pad Thai - ৳320',
+        onPress: () => console.log('Thai Garden story 1'),
+      },
+      {
+        story_id: 2,
+        story_image:
+          'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=800',
+        swipeText: 'Green Curry - ৳350',
+        onPress: () => console.log('Thai Garden story 2'),
+      },
+    ],
+  },
+  {
+    user_id: 10,
+    user_image:
+      'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=100',
+    user_name: 'Sushi Bari',
+    stories: [
+      {
+        story_id: 1,
+        story_image:
+          'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800',
+        swipeText: 'Salmon Roll - ৳480',
+        onPress: () => console.log('Sushi Bari story 1'),
+      },
+      {
+        story_id: 2,
+        story_image:
+          'https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=800',
+        swipeText: 'Dragon Roll - ৳520',
+        onPress: () => console.log('Sushi Bari story 2'),
+      },
+    ],
+  },
+  {
+    user_id: 11,
+    user_image:
+      'https://images.unsplash.com/photo-1544025162-d76694265947?w=100',
+    user_name: 'Mezze House',
+    stories: [
+      {
+        story_id: 1,
+        story_image:
+          'https://images.unsplash.com/photo-1544025162-d76694265947?w=800',
+        swipeText: 'Chicken Shawarma - ৳250',
+        onPress: () => console.log('Mezze House story 1'),
+      },
+      {
+        story_id: 2,
+        story_image:
+          'https://images.unsplash.com/photo-1602253057119-44d745d9b860?w=800',
+        swipeText: 'Falafel Wrap - ৳220',
+        onPress: () => console.log('Mezze House story 2'),
+      },
+    ],
+  },
+  {
+    user_id: 12,
+    user_image:
+      'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=100',
+    user_name: 'Desi Tadka',
+    stories: [
+      {
+        story_id: 1,
+        story_image:
+          'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800',
+        swipeText: 'Butter Chicken - ৳320',
+        onPress: () => console.log('Desi Tadka story 1'),
+      },
+      {
+        story_id: 2,
+        story_image:
+          'https://images.unsplash.com/photo-1574484284002-952d92456975?w=800',
+        swipeText: 'Dal Makhani - ৳200',
+        onPress: () => console.log('Desi Tadka story 2'),
+      },
+    ],
+  },
+  {
+    user_id: 13,
+    user_image:
+      'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=100',
+    user_name: 'KFC BD',
+    stories: [
+      {
+        story_id: 1,
+        story_image:
+          'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=800',
+        swipeText: 'Original Chicken - ৳280',
+        onPress: () => console.log('KFC story 1'),
+      },
+      {
+        story_id: 2,
+        story_image:
+          'https://images.unsplash.com/photo-1586816001966-79b736744398?w=800',
+        swipeText: 'Zinger Burger - ৳320',
+        onPress: () => console.log('KFC story 2'),
+      },
+    ],
+  },
+  {
+    user_id: 14,
+    user_image:
+      'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=100',
+    user_name: 'Cafe Mango',
+    stories: [
+      {
+        story_id: 1,
+        story_image:
+          'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800',
+        swipeText: 'Cappuccino - ৳180',
+        onPress: () => console.log('Cafe Mango story 1'),
+      },
+      {
+        story_id: 2,
+        story_image:
+          'https://images.unsplash.com/photo-1567327613485-fbe7b5f25930?w=800',
+        swipeText: 'Cheesecake - ৳220',
+        onPress: () => console.log('Cafe Mango story 2'),
+      },
+    ],
+  },
+];
