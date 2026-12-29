@@ -1,97 +1,113 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# My Native App — Restaurant Discovery UI
 
-# Getting Started
+A React Native (TypeScript) mobile app UI for discovering restaurants, with a health-score angle: restaurants carry a score and grade so users can compare how healthy an option is before ordering.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+It is a front-end build — screens, navigation, and components wired together with local sample data, ready to be connected to a real API.
 
-## Step 1: Start Metro
+## Screens & flow
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+Navigation is a native stack (`@react-navigation/native-stack`), starting at the splash screen:
 
-To start the Metro dev server, run the following command from the root of your React Native project:
-
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+```text
+Splash → Welcome → Onboarding → Sign In / Sign Up / Forgot Password → Home → Restaurant detail
+                                                                                 ↘ Profile
 ```
 
-## Step 2: Build and run your app
+- **Splash & Welcome** — branded entry screens.
+- **Onboarding** — swipeable carousel slides introducing health scores, meal tracking, and goal-based restaurant discovery.
+- **Auth screens** — sign in, sign up, and forgot-password forms with shared form styling and social-login buttons (Google / Apple icons included).
+- **Home** — search bar with live filtering by restaurant name, an Instagram-style stories row (`react-native-insta-story`), and a scrollable list of restaurant cards showing cover image, category, rating, delivery time/fee, and health score.
+- **Restaurant detail** — full restaurant view (cover, score/grade, address, description, menu with prices) opened by restaurant id.
+- **Profile** — grouped settings-style menu built from reusable menu components.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## Tech stack
 
-### Android
+| Area | Choice |
+| --- | --- |
+| Framework | React Native 0.84 (bare CLI workflow, `android/` + `ios/` included) |
+| Language | TypeScript |
+| UI library | React 19 |
+| Navigation | React Navigation 7 (native stack) |
+| Icons | react-native-vector-icons (Material Icons) |
+| Media / motion | react-native-insta-story, react-native-pager-view, react-native-snap-carousel, react-native-video, gesture handler |
+| Tooling | Metro, Babel (module resolver with `@/` alias), ESLint, Prettier, Jest |
 
-```sh
-# Using npm
-npm run android
+Restaurant and story data currently live locally in `src/components/home/helper.home.ts` as typed sample data — swapping in an API means replacing that one data source.
 
-# OR using Yarn
-yarn android
+## Getting started
+
+### Prerequisites
+
+- Node.js ≥ 22.11
+- React Native environment set up for Android and/or iOS — see the [official setup guide](https://reactnative.dev/docs/set-up-your-environment)
+
+### Install
+
+```bash
+git clone https://github.com/aliashraftamim/my-native-app.git
+cd my-native-app
+npm install
 ```
 
-### iOS
+For iOS, install CocoaPods dependencies (first clone, and after native dependency changes):
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
+```bash
 bundle install
+bundle exec pod install --project-directory=ios
 ```
 
-Then, and every time you update your native dependencies, run:
+### Run
 
-```sh
-bundle exec pod install
+Start Metro:
+
+```bash
+npm start
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Then, in a second terminal:
 
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+```bash
+npm run android   # Android emulator / device
+npm run ios       # iOS simulator / device
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Other scripts
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```bash
+npm run lint   # ESLint
+npm test       # Jest
+```
 
-## Step 3: Modify your app
+## Project structure
 
-Now that you have successfully run the app, let's make changes!
+```text
+.
+├── App.tsx                     # NavigationContainer + root navigator
+├── index.js                    # app entry (AppRegistry)
+├── android/ · ios/             # native projects
+├── constants/
+│   └── sizes.ts
+├── utils/
+│   └── render-item.tsx
+└── src/
+    ├── assets/                 # icons, welcome image, screen logo
+    ├── components/
+    │   ├── carousel/           # onboarding carousel
+    │   └── home/               # HomeTop (search + stories), HomeBody, RestaurantCard, sample data
+    ├── navigation/
+    │   ├── AppNavigator.tsx    # stack navigator (9 screens)
+    │   └── types.ts            # RootStackParamList
+    ├── screens/
+    │   ├── splash/ · welcome/ · onboarding/
+    │   ├── auth/               # SignIn, Signup
+    │   ├── Forgotpass/
+    │   ├── home/ · Restaurant/ · profile/
+    │   └── shared/Auth/        # shared auth UI + styles
+    └── styles/                 # global + form styles
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Author
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+Ali Ashraf — backend-heavy full-stack engineer.
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Portfolio: [aliashraftamim.com](https://aliashraftamim.com)
